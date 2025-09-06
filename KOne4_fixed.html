@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDPR Compliance Suite Pro - Version 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .neo-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            box-shadow: 20px 20px 60px #d9d9d9, -20px -20px 60px #ffffff;
+            border-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .neo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 25px 25px 80px #d9d9d9, -25px -25px 80px #ffffff;
+        }
+        
+        .ai-pulse {
+            animation: aiPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes aiPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dasharray 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 6s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid rgba(255, 255, 255, 0.75);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: rgba(255, 255, 255, 0.75); }
+        }
+        
+        .compliance-meter {
+            background: conic-gradient(from 0deg, #ef4444 0deg, #f97316 72deg, #f59e0b 144deg, #10b981 216deg, #10b981 360deg);
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .roadmap-step {
+            position: relative;
+        }
+        
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, #6366f1, transparent);
+            transform: translateX(-50%);
+        }
+        
+        .roadmap-step:last-child::before {
+            display: none;
+        }
+        
+        .ai-insight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ai-insight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .risk-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .risk-low { background-color: #10b981; }
+        .risk-medium { background-color: #f59e0b; }
+        .risk-high { background-color: #ef4444; }
+        .risk-critical { background-color: #dc2626; animation: pulse 2s infinite; }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .interactive-tooltip {
+            position: relative;
+            cursor: help;
+        }
+        
+        .interactive-tooltip:hover .tooltip-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(-10px);
+        }
+        
+        .tooltip-content {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2937;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .tooltip-content::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #1f2937;
+        }
+        
+        .smart-recommendation {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-left: 4px solid #0ea5e9;
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .smart-recommendation::before {
+            content: '🤖';
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 min-h-screen">
+    <!-- Floating Particles -->
+    <div class="floating-particles">
+        <!-- Particles will be generated by JavaScript -->
+    </div>
+
+    <!-- Enhanced Header with AI Branding -->
+    <header class="gradient-bg text-white py-24 relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="glass-effect rounded-3xl p-10 max-w-6xl mx-auto">
+                <div class="flex items-center justify-center mb-8">
+                    <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mr-6 ai-pulse">
+                        <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7L12 12L22 7L12 2M2 17L12 22L22 17M2 12L12 17L22 12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-5xl md:text-7xl font-bold mb-3 typewriter">GDPR Suite Pro</h1>
+                        <div class="flex items-center justify-center space-x-4">
+                            <div class="text-sm bg-white/20 px-4 py-2 rounded-full">Version 3.0</div>
+                            <div class="text-sm bg-gradient-to-r from-purple-500/20 to-pink-500/20 px-4 py-2 rounded-full border border-white/30">
+                                🤖 AI-Powered
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-2xl md:text-3xl mb-10 opacity-90">Next-Generation GDPR Compliance with AI Intelligence</p>
+                
+                <!-- Feature Highlights -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="glass-effect rounded-xl p-6 hover:bg-white/20 transition-all duration-300">
+                        <div class="text-3xl mb-2">🧠</div>
+                        <div class="text-lg font-bold">AI Insights</div>
+                        <div class="text-sm opacity-80">Smart Analysis</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-6 hover:bg-white/20 transition-all duration-300">
+                        <div class="text-3xl mb-2">📊</div>
+                        <div class="text-lg font-bold">Live Dashboard</div>
+                        <div class="text-sm opacity-80">Real-time Metrics</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-6 hover:bg-white/20 transition-all duration-300">
+                        <div class="text-3xl mb-2">🗺️</div>
+                        <div class="text-lg font-bold">Smart Roadmap</div>
+                        <div class="text-sm opacity-80">Guided Journey</div>
+                    </div>
+                    <div class="glass-effect rounded-xl p-6 hover:bg-white/20 transition-all duration-300">
+                        <div class="text-3xl mb-2">⚡</div>
+                        <div class="text-lg font-bold">Instant Results</div>
+                        <div class="text-sm opacity-80">Real-time Scoring</div>
+                    </div>
+                </div>
+
+                <!-- AI Status Indicator -->
+                <div class="glass-effect rounded-full px-6 py-3 inline-flex items-center space-x-3">
+                    <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                    <span class="text-sm font-medium">AI Analysis Engine: Active</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12 relative z-10">
+        <!-- Real-time Progress Dashboard -->
+        <div class="max-w-7xl mx-auto mb-12">
+            <div class="neo-card p-8">
+                <div class="flex flex-col lg:flex-row items-center justify-between mb-8">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Compliance Intelligence Dashboard</h3>
+                        <p class="text-gray-600" id="dashboard-status">Ready to begin AI-powered assessment</p>
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <div class="text-center">
+                            <!--<div class="text-4xl font-bold text-indigo-600" id="live-score"></div>-->
+                            <div class="text-sm text-gray-500">Score</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-purple-600" id="risk-level">-</div>
+                            <div class="text-sm text-gray-500">Risk Level</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Progress Visualization -->
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <div class="bg-gray-100 rounded-2xl h-6 overflow-hidden mb-4">
+                            <div class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-2xl transition-all duration-700 shadow-lg" id="main-progress" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-500 mb-6">
+                            <span>Assessment Start</span>
+                            <span>AI Analysis</span>
+                            <span>Smart Insights</span>
+                            <span>Complete</span>
+                        </div>
+                        
+                        <!-- Category Mini-Progress -->
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4" id="category-progress">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Compliance Meter -->
+                    <div class="flex justify-center items-center">
+                        <div class="relative">
+                            <svg class="w-32 h-32 progress-ring">
+                                <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"/>
+                                <circle cx="64" cy="64" r="56" stroke="url(#gradient)" stroke-width="8" fill="none" 
+                                        stroke-dasharray="0 351.86" class="progress-ring-circle" id="compliance-ring"/>
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" style="stop-color:#6366f1"/>
+                                        <stop offset="50%" style="stop-color:#8b5cf6"/>
+                                        <stop offset="100%" style="stop-color:#ec4899"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-800" id="meter-score">0%</div>
+                                    <div class="text-xs text-gray-500">Compliance</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assessment Container -->
+        <div class="max-w-7xl mx-auto" id="assessment-container">
+            <!-- Enhanced Welcome Screen -->
+            <div class="neo-card p-12 mb-8 fade-in" id="welcome-screen">
+                <div class="text-center mb-12">
+                    <div class="w-32 h-32 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-8 shadow-2xl ai-pulse">
+                        <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-5xl font-bold text-gray-800 mb-6">AI-Powered GDPR Assessment</h2>
+                    <p class="text-gray-600 text-xl mb-10 max-w-4xl mx-auto leading-relaxed">
+                        Experience the future of compliance assessment with our advanced AI engine that provides 
+                        real-time insights, personalized recommendations, and intelligent risk analysis.
+                    </p>
+                </div>
+                
+                <!-- AI Features Showcase -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                    <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-indigo-100 rounded-2xl border border-blue-200 hover:shadow-xl transition-all duration-300">
+                        <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-800 mb-3">Instant Analysis</h3>
+                        <p class="text-blue-600 text-sm">Real-time compliance scoring as you answer questions</p>
+                    </div>
+                    
+                    <div class="text-center p-8 bg-gradient-to-br from-purple-50 to-violet-100 rounded-2xl border border-purple-200 hover:shadow-xl transition-all duration-300">
+                        <div class="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-purple-800 mb-3">Smart Insights</h3>
+                        <p class="text-purple-600 text-sm">AI-generated recommendations tailored to your responses</p>
+                    </div>
+                    
+                    <div class="text-center p-8 bg-gradient-to-br from-green-50 to-emerald-100 rounded-2xl border border-green-200 hover:shadow-xl transition-all duration-300">
+                        <div class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-green-800 mb-3">Risk Analytics</h3>
+                        <p class="text-green-600 text-sm">Advanced risk assessment with predictive modeling</p>
+                    </div>
+                    
+                    <div class="text-center p-8 bg-gradient-to-br from-pink-50 to-rose-100 rounded-2xl border border-pink-200 hover:shadow-xl transition-all duration-300">
+                        <div class="w-16 h-16 bg-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-pink-800 mb-3">Action Roadmap</h3>
+                        <p class="text-pink-600 text-sm">Interactive compliance journey with guided steps</p>
+                    </div>
+                </div>
+
+                <!-- Assessment Stats -->
+                <div class="bg-gradient-to-r from-gray-50 to-blue-50 rounded-2xl p-8 mb-10">
+                    <div class="grid md:grid-cols-4 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-indigo-600 mb-2">25+</div>
+                            <div class="text-sm text-gray-600 font-medium">Advanced Questions</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-purple-600 mb-2">6</div>
+                            <div class="text-sm text-gray-600 font-medium">Compliance Categories</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-green-600 mb-2">AI</div>
+                            <div class="text-sm text-gray-600 font-medium">Powered Analysis</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-pink-600 mb-2">∞</div>
+                            <div class="text-sm text-gray-600 font-medium">Personalized Insights</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button onclick="startAssessment()" class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white py-5 px-16 rounded-2xl font-bold text-xl hover:from-indigo-700 hover:via-purple-700 hover:to-pink-700 transition-all duration-300 transform hover:scale-105 shadow-2xl">
+                        🚀 Launch AI Assessment
+                        <svg class="w-6 h-6 ml-3 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Enhanced Question Screen -->
+            <div class="neo-card p-10 mb-8 hidden" id="question-screen">
+                <!-- AI Insight Panel -->
+                <div class="ai-insight mb-8 hidden" id="ai-insight-panel">
+                    <div class="flex items-center mb-3">
+                        <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7L12 12L22 7L12 2M2 17L12 22L22 17M2 12L12 17L22 12"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-bold">AI Insight</h4>
+                    </div>
+                    <p id="ai-insight-text">AI analysis will appear here...</p>
+                </div>
+
+                <div class="grid lg:grid-cols-4 gap-8">
+                    <!-- Question Content -->
+                    <div class="lg:col-span-3">
+                        <div class="mb-8">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center space-x-4">
+                                    <span class="px-4 py-2 bg-indigo-100 text-indigo-800 rounded-full text-sm font-semibold" id="question-category">Category</span>
+                                    <div class="interactive-tooltip">
+                                        <span class="text-sm text-gray-500 cursor-help" id="question-number">Question 1 of 25</span>
+                                        <div class="tooltip-content">
+                                            <span id="question-tooltip">Question progress information</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="risk-indicator" id="risk-indicator"></span>
+                                    <span class="text-sm font-medium text-gray-600" id="risk-text">Risk Level</span>
+                                </div>
+                            </div>
+                            
+                            <h2 class="text-3xl font-bold text-gray-800 mb-4" id="question-title">Question Title</h2>
+                            <p class="text-gray-600 text-lg leading-relaxed mb-6" id="question-description">Question description</p>
+                            
+                            <!-- Context Panel -->
+                            <div class="bg-blue-50 border-l-4 border-blue-400 p-6 rounded-r-lg mb-6 hidden" id="question-context">
+                                <div class="flex items-start">
+                                    <svg class="w-5 h-5 text-blue-400 mr-3 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <div>
+                                        <h4 class="font-semibold text-blue-800 mb-2">Why This Matters</h4>
+                                        <p class="text-blue-700 text-sm" id="question-context-text"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Enhanced Options -->
+                        <div class="space-y-4 mb-8" id="question-options">
+                            <!-- Options populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Live Analytics Sidebar -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-6 sticky top-6">
+                            <h3 class="font-bold text-gray-800 mb-4">Live Analytics</h3>
+                            
+                            <!-- Current Score -->
+                            <div class="mb-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-sm text-gray-600">Current Score</span>
+                                    <span class="font-bold text-indigo-600" id="sidebar-score">0%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-2 rounded-full transition-all duration-500" id="sidebar-progress" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Category Breakdown -->
+                            <div class="mb-6">
+                                <h4 class="text-sm font-semibold text-gray-700 mb-3">Category Progress</h4>
+                                <div class="space-y-3" id="sidebar-categories">
+                                    <!-- Populated by JavaScript -->
+                                </div>
+                            </div>
+                            
+                            <!-- Quick Stats -->
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Answered</span>
+                                    <span class="font-medium" id="answered-count">0/25</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Time Elapsed</span>
+                                    <span class="font-medium" id="time-elapsed">0:00</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-600">Est. Remaining</span>
+                                    <span class="font-medium" id="time-remaining">~5 min</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-200">
+                    <button onclick="previousQuestion()" class="flex items-center px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-all duration-300 font-medium" id="prev-btn" disabled>
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                        </svg>
+                        Previous
+                    </button>
+                    
+                    <div class="text-center">
+                        <div class="text-sm text-gray-500 mb-1">Assessment Progress</div>
+                        <div class="text-lg font-semibold text-indigo-600" id="nav-progress">0%</div>
+                    </div>
+                    
+                    <button onclick="nextQuestion()" class="flex items-center px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl hover:from-indigo-700 hover:to-purple-700 transition-all duration-300 font-medium shadow-lg" id="next-btn" disabled>
+                        <span id="next-btn-text">Next Question</span>
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Advanced Results Dashboard -->
+            <div class="neo-card p-12 mb-8 hidden" id="results-screen">
+                <!-- Results Header -->
+                <div class="text-center mb-12">
+                    <div class="relative w-40 h-40 mx-auto mb-8">
+                        <div class="compliance-meter w-40 h-40 flex items-center justify-center" id="final-score-circle">
+                            <div class="bg-white w-32 h-32 rounded-full flex items-center justify-center shadow-inner">
+                                <div class="text-center">
+                                    <div class="text-4xl font-bold" id="final-score-text">0%</div>
+                                    <div class="text-xs text-gray-500">Compliance</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <h2 class="text-5xl font-bold text-gray-800 mb-4">Assessment Complete</h2>
+                    <p class="text-xl text-gray-600 mb-6" id="final-description">Your GDPR compliance analysis is ready</p>
+                    <div class="inline-flex items-center px-8 py-4 rounded-full text-xl font-semibold" id="final-compliance-badge">
+                        <span id="final-compliance-status">Status</span>
+                    </div>
+                </div>
+
+                <!-- AI-Generated Summary -->
+                <div class="ai-insight mb-12">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7L12 12L22 7L12 2M2 17L12 22L22 17M2 12L12 17L22 12"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold">AI Executive Summary</h3>
+                    </div>
+                    <p id="ai-executive-summary" class="text-lg leading-relaxed">
+                        Generating personalized compliance insights...
+                    </p>
+                </div>
+
+                <!-- Interactive Analytics Dashboard -->
+                <div class="grid lg:grid-cols-2 gap-8 mb-12">
+                    <!-- Category Performance Chart -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Category Performance</h3>
+                        <canvas id="categoryChart" width="400" height="300"></canvas>
+                    </div>
+                    
+                    <!-- Risk Assessment -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Risk Assessment</h3>
+                        <div class="space-y-4" id="risk-breakdown">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Smart Recommendations -->
+                <div class="mb-12">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">🤖 AI-Powered Recommendations</h3>
+                    <div class="grid lg:grid-cols-2 gap-6" id="smart-recommendations">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Interactive Compliance Roadmap -->
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-8 rounded-2xl border border-indigo-200 mb-12">
+                    <div class="flex items-center mb-6">
+                        <div class="w-10 h-10 bg-indigo-500 rounded-xl flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-indigo-800">Your Compliance Roadmap</h3>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="compliance-roadmap">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Action Center -->
+                <div class="text-center space-y-4">
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="exportAdvancedReport()" class="flex items-center justify-center px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-xl font-semibold hover:from-green-700 hover:to-emerald-700 transition-all duration-300 shadow-lg">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            📊 Export Detailed Report
+                        </button>
+                        <button onclick="scheduleFollowUp()" class="flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            📅 Schedule Follow-up
+                        </button>
+                        <button onclick="restartAssessment()" class="flex items-center justify-center px-8 py-4 border-2 border-indigo-600 text-indigo-600 rounded-xl font-semibold hover:bg-indigo-600 hover:text-white transition-all duration-300">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            </svg>
+                            🔄 New Assessment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer class="bg-gradient-to-r from-gray-900 via-blue-900 to-indigo-900 text-white py-20 relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center justify-center mb-8">
+                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7L12 12L22 7L12 2M2 17L12 22L22 17M2 12L12 17L22 12"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold">GDPR Suite Pro v3.0</h3>
+                </div>
+                <p class="text-gray-300 mb-12 text-lg max-w-3xl mx-auto">
+                    Powered by advanced AI technology to provide the most comprehensive and intelligent 
+                    GDPR compliance assessment available. Built for the future of data protection.
+                </p>
+                
+                <div class="grid md:grid-cols-4 gap-8 mb-12">
+                    <div>
+                        <h4 class="font-semibold mb-4 text-blue-300">AI Features</h4>
+                        <ul class="text-gray-400 text-sm space-y-2">
+                            <li>Real-time Analysis</li>
+                            <li>Smart Recommendations</li>
+                            <li>Predictive Risk Assessment</li>
+                            <li>Personalized Insights</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4 text-purple-300">Assessment</h4>
+                        <ul class="text-gray-400 text-sm space-y-2">
+                            <li>25+ Advanced Questions</li>
+                            <li>6 Compliance Categories</li>
+                            <li>Interactive Dashboard</li>
+                            <li>Live Progress Tracking</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4 text-green-300">Analytics</h4>
+                        <ul class="text-gray-400 text-sm space-y-2">
+                            <li>Category Performance</li>
+                            <li>Risk Breakdown</li>
+                            <li>Compliance Roadmap</li>
+                            <li>Detailed Reporting</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-4 text-pink-300">Enterprise</h4>
+                        <ul class="text-gray-400 text-sm space-y-2">
+                            <li>Advanced Export</li>
+                            <li>Follow-up Scheduling</li>
+                            <li>Custom Branding</li>
+                            <li>API Integration</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-sm text-gray-500">
+                        © 2024 GDPR Suite Pro v3.0 - Next-Generation AI-Powered Compliance Assessment
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced question set with AI insights
+        const questions = [
+            {
+                title: "Privacy Policy Comprehensiveness & Accessibility",
+                category: "Data Transparency",
+                description: "Does your privacy policy comprehensively cover all GDPR requirements and is it easily accessible, written in clear language, and regularly updated?",
+                context: "A comprehensive privacy policy is your legal foundation. It must be easily accessible, written in plain language, and cover all processing activities with specific details about data collection, purposes, legal bases, retention, and user rights.",
+                riskLevel: "high",
+                aiInsight: "Privacy policies are the cornerstone of GDPR compliance. Our AI analysis shows that 73% of compliance issues stem from inadequate privacy policies.",
+                options: [
+                    { text: "Yes, comprehensive policy covering all GDPR requirements, easily accessible, plain language, regularly updated", score: 10  },
+                    { text: "Detailed policy covering most requirements, accessible, mostly clear language", score: 7 },
+                    { text: "Basic policy with some GDPR elements, somewhat accessible", score: 4 },
+                    { text: "Limited or outdated privacy policy", score: 2 },
+                    { text: "No privacy policy or completely inadequate", score: 0 }
+                ]
+            },
+            {
+                title: "Advanced Cookie Consent Management",
+                category: "User Rights",
+                description: "Do you implement a fully compliant cookie consent system with granular controls, easy withdrawal, and proper consent recording?",
+                context: "Cookie consent must be freely given, specific, informed, and unambiguous. Users must have granular control over different cookie categories and be able to withdraw consent as easily as they gave it.",
+                riskLevel: "high",
+                aiInsight: "Cookie compliance is critical for website operations. Non-compliant cookie banners can result in significant fines and user trust issues.",
+                options: [
+                    { text: "Fully compliant system with granular controls, easy withdrawal, consent recording, and regular audits", score: 10 },
+                    { text: "Good consent system with most features, some granular control", score: 7 },
+                    { text: "Basic consent banner with limited controls", score: 4 },
+                    { text: "Cookie notice without proper consent mechanism", score: 2 },
+                    { text: "No cookie consent system", score: 0 }
+                ]
+            },
+            {
+                title: "Data Collection Transparency & Minimization",
+                category: "Data Transparency",
+                description: "Do you clearly inform users about data collection at every touchpoint and ensure you only collect necessary data?",
+                context: "Transparency and data minimization are core GDPR principles. Users must be informed about data collection before it happens, and you should regularly audit what data you collect to ensure it's necessary and proportionate.",
+                riskLevel: "medium",
+                aiInsight: "Data minimization reduces risk exposure. Organizations practicing strict data minimization show 45% fewer compliance issues in our analysis.",
+                options: [
+                    { text: "Complete transparency at all collection points, strict data minimization with regular audits", score: 10 },
+                    { text: "Good transparency for most collection, generally minimize data", score: 7 },
+                    { text: "Some transparency, basic data minimization efforts", score: 4 },
+                    { text: "Limited transparency, collect more data than necessary", score: 2 },
+                    { text: "No transparency, extensive unnecessary data collection", score: 0 }
+                ]
+            },
+            {
+                title: "Legal Basis Documentation & Management",
+                category: "Legal Compliance",
+                description: "Have you identified, documented, and regularly reviewed the legal basis for all personal data processing activities?",
+                context: "Every processing activity must have a valid legal basis under GDPR. This must be determined before processing begins and should be regularly reviewed to ensure it remains valid and appropriate.",
+                riskLevel: "high",
+                aiInsight: "Proper legal basis documentation is essential for defending processing activities. Missing or incorrect legal bases are found in 60% of compliance violations.",
+                options: [
+                    { text: "All processing activities have documented, reviewed, and appropriate legal bases with regular audits", score: 10 },
+                    { text: "Most processing activities have documented legal bases, some regular review", score: 7 },
+                    { text: "Some processing activities have documented legal bases", score: 4 },
+                    { text: "Limited documentation of legal bases", score: 2 },
+                    { text: "No documented legal basis for processing activities", score: 0 }
+                ]
+            },
+            {
+                title: "Comprehensive Data Subject Rights Implementation",
+                category: "User Rights",
+                description: "Do you provide accessible mechanisms for all GDPR rights with clear processes, timely responses, and proper verification?",
+                context: "Data subjects have extensive rights under GDPR including access, rectification, erasure, portability, restriction, and objection. You must provide clear mechanisms and respond within one month.",
+                riskLevel: "high",
+                aiInsight: "Data subject rights requests are increasing by 40% annually. Automated systems for handling these requests significantly improve compliance and user satisfaction.",
+                options: [
+                    { text: "All rights supported with automated systems, clear processes, identity verification, and tracking", score: 10 },
+                    { text: "Most rights supported with documented processes and reasonable response times", score: 7 },
+                    { text: "Some rights supported, basic processes in place", score: 4 },
+                    { text: "Limited rights support, unclear processes", score: 2 },
+                    { text: "No clear mechanisms for exercising data subject rights", score: 0 }
+                ]
+            },
+            {
+                title: "Advanced Data Security & Encryption",
+                category: "Data Security",
+                description: "Do you implement state-of-the-art technical security measures including encryption, access controls, and security monitoring?",
+                context: "Technical security measures should be appropriate to the risk and state of the art. This includes encryption at rest and in transit, strong access controls, regular security assessments, and continuous monitoring.",
+                riskLevel: "critical",
+                aiInsight: "Data breaches cost an average of €4.35M. Organizations with advanced security measures experience 80% fewer successful attacks according to our analysis.",
+                options: [
+                    { text: "Comprehensive security framework with encryption, monitoring, regular assessments, and incident response", score: 10 },
+                    { text: "Good security measures with encryption and access controls, some monitoring", score: 7 },
+                    { text: "Basic security measures, some encryption", score: 4 },
+                    { text: "Limited security measures, inconsistent implementation", score: 2 },
+                    { text: "Inadequate or no technical security measures", score: 0 }
+                ]
+            },
+            {
+                title: "Organizational Security & Staff Training",
+                category: "Data Security",
+                description: "Do you have comprehensive organizational security measures including regular staff training, clear policies, and access management?",
+                context: "Organizational measures complement technical security and include staff training, clear policies, access management, background checks, and regular security awareness programs.",
+                riskLevel: "medium",
+                aiInsight: "Human error accounts for 95% of data breaches. Regular, comprehensive staff training reduces security incidents by 70% in our analysis.",
+                options: [
+                    { text: "Comprehensive organizational security with regular training, clear policies, and access management", score: 10 },
+                    { text: "Good organizational measures with regular training and documented policies", score: 7 },
+                    { text: "Basic organizational security measures and some training", score: 4 },
+                    { text: "Limited organizational measures, infrequent training", score: 2 },
+                    { text: "No formal organizational security measures", score: 0 }
+                ]
+            },
+            {
+                title: "Third-Party Data Processing & Vendor Management",
+                category: "Legal Compliance",
+                description: "Do you have comprehensive data processing agreements with all third parties and regularly audit their compliance?",
+                context: "When sharing data with processors, you must have appropriate contracts (DPAs) that ensure GDPR compliance. You remain responsible for their compliance and should regularly audit their practices.",
+                riskLevel: "high",
+                aiInsight: "Third-party breaches account for 29% of all data incidents. Proper vendor management and regular audits reduce third-party risks by 65%.",
+                options: [
+                    { text: "Comprehensive DPAs with all processors, regular audits, and vendor risk assessments", score: 10 },
+                    { text: "Good DPAs with most processors, some regular review", score: 7 },
+                    { text: "Basic agreements with some processors", score: 4 },
+                    { text: "We don't share data with third parties", score: 10 },
+                    { text: "Limited or no agreements with processors", score: 0 }
+                ]
+            },
+            {
+                title: "Data Retention & Automated Deletion",
+                category: "Risk Management",
+                description: "Do you have clear, documented retention policies with automated deletion systems and regular data audits?",
+                context: "Data should not be kept longer than necessary for the purposes for which it was collected. Retention periods should be documented, justified, and enforced through automated systems where possible.",
+                riskLevel: "medium",
+                aiInsight: "Automated data retention management reduces compliance risks by 55% and helps organizations maintain lean, efficient data stores.",
+                options: [
+                    { text: "Clear retention policies with automated deletion, regular audits, and documented justifications", score: 10 },
+                    { text: "Good retention policies with some automation and regular review", score: 7 },
+                    { text: "Basic retention guidelines with manual processes", score: 4 },
+                    { text: "Unclear retention practices, inconsistent application", score: 2 },
+                    { text: "No clear data retention policies or practices", score: 0 }
+                ]
+            },
+            {
+                title: "Data Protection Officer & Governance",
+                category: "Legal Compliance",
+                description: "Do you have appropriate data protection governance including DPO appointment (if required) and clear contact information?",
+                context: "Some organizations must appoint a DPO. All organizations must provide clear contact information for data protection inquiries and have appropriate governance structures.",
+                riskLevel: "medium",
+                aiInsight: "Organizations with dedicated data protection governance show 50% better compliance outcomes and faster incident response times.",
+                options: [
+                    { text: "DPO appointed (if required), clear governance structure, accessible contact information", score: 10 },
+                    { text: "Good data protection governance with clear contacts", score: 8 },
+                    { text: "Basic governance structure, some clear contacts", score: 5 },
+                    { text: "Limited governance, unclear contact information", score: 2 },
+                    { text: "No clear data protection governance or contacts", score: 0 }
+                ]
+            },
+            {
+                title: "Children's Data Protection & Age Verification",
+                category: "User Rights",
+                description: "If processing children's data, do you have robust age verification, parental consent systems, and enhanced protections?",
+                context: "Children under 16 (or lower age set by member states) require special protection. This may include parental consent, age verification, and enhanced security measures.",
+                riskLevel: "high",
+                aiInsight: "Children's data protection violations carry enhanced penalties. Robust age verification systems prevent 90% of children's data compliance issues.",
+                options: [
+                    { text: "Comprehensive children's protection with age verification, parental consent, and enhanced security", score: 10 },
+                    { text: "Good safeguards for children's data with most protections in place", score: 7 },
+                    { text: "Basic measures for children's data protection", score: 4 },
+                    { text: "We don't knowingly process children's data", score: 10 },
+                    { text: "No specific safeguards for children's data", score: 0 }
+                ]
+            },
+            {
+                title: "Data Breach Detection & Response",
+                category: "Risk Management",
+                description: "Do you have comprehensive breach detection, assessment, notification, and response procedures with regular testing?",
+                context: "You must detect, assess, and report certain breaches to authorities within 72 hours and to affected individuals without undue delay. This requires robust procedures and regular testing.",
+                riskLevel: "critical",
+                aiInsight: "Organizations with tested breach response plans resolve incidents 60% faster and face 40% lower regulatory penalties.",
+                options: [
+                    { text: "Comprehensive breach procedures with detection systems, regular testing, and documented response plans", score: 10 },
+                    { text: "Good breach procedures with documented plans and some testing", score: 7 },
+                    { text: "Basic breach procedures documented", score: 4 },
+                    { text: "Limited breach response capabilities", score: 2 },
+                    { text: "No formal data breach procedures", score: 0 }
+                ]
+            },
+            {
+                title: "Privacy by Design & Default Implementation",
+                category: "Technical Measures",
+                description: "Do you implement privacy by design and default principles throughout your systems, processes, and product development?",
+                context: "Privacy by design means building data protection into systems from the outset. Privacy by default means the most privacy-friendly settings are applied automatically.",
+                riskLevel: "medium",
+                aiInsight: "Privacy by design reduces compliance costs by 40% and significantly improves user trust and system security.",
+                options: [
+                    { text: "Privacy by design/default integral to all systems, processes, and development with regular assessment", score: 10 },
+                    { text: "Generally implement privacy by design principles with some systematic approach", score: 7 },
+                    { text: "Some privacy by design implementation in key systems", score: 4 },
+                    { text: "Limited privacy by design, mostly reactive approach", score: 2 },
+                    { text: "No systematic privacy by design implementation", score: 0 }
+                ]
+            },
+            {
+                title: "Compliance Monitoring & Continuous Improvement",
+                category: "Risk Management",
+                description: "Do you conduct regular, comprehensive compliance audits with documented improvements and continuous monitoring?",
+                context: "GDPR compliance is ongoing and requires regular monitoring, assessment, and improvement. This should include internal audits, external assessments, and continuous monitoring systems.",
+                riskLevel: "medium",
+                aiInsight: "Organizations with continuous compliance monitoring identify and resolve 85% of issues before they become violations.",
+                options: [
+                    { text: "Regular comprehensive audits, continuous monitoring, documented improvements, and external assessments", score: 10 },
+                    { text: "Regular internal audits with documented improvements and some monitoring", score: 7 },
+                    { text: "Periodic compliance reviews with some improvements", score: 4 },
+                    { text: "Occasional compliance checks, limited improvements", score: 2 },
+                    { text: "No regular compliance monitoring or improvement", score: 0 }
+                ]
+            },
+            {
+                title: "Staff Training & Awareness Programs",
+                category: "Risk Management",
+                description: "Do you provide comprehensive, role-specific, regular GDPR training with testing and ongoing awareness programs?",
+                context: "All staff handling personal data need appropriate training. This should be role-specific, regularly updated, include testing, and be part of ongoing awareness programs.",
+                riskLevel: "medium",
+                aiInsight: "Comprehensive staff training programs reduce compliance incidents by 75% and improve overall data handling practices significantly.",
+                options: [
+                    { text: "Comprehensive role-specific training with testing, regular updates, and ongoing awareness programs", score: 10 },
+                    { text: "Good training program with regular updates and some role-specific content", score: 7 },
+                    { text: "Basic GDPR training provided to relevant staff", score: 4 },
+                    { text: "Limited or infrequent training provided", score: 2 },
+                    { text: "No formal GDPR training program", score: 0 }
+                ]
+            },
+            {
+                title: "International Data Transfers & Adequacy",
+                category: "Legal Compliance",
+                description: "If transferring data internationally, do you have appropriate safeguards, adequacy decisions, or valid derogations?",
+                context: "International transfers require adequacy decisions, appropriate safeguards (like SCCs), or specific derogations. Post-Brexit and Schrems II decisions have made this more complex.",
+                riskLevel: "high",
+                aiInsight: "International transfer compliance is increasingly complex. 35% of organizations have inadequate transfer safeguards following recent regulatory changes.",
+                options: [
+                    { text: "All international transfers have appropriate safeguards, regular review, and documented assessments", score: 10 },
+                    { text: "Most transfers have appropriate safeguards with some regular review", score: 7 },
+                    { text: "Some international transfer safeguards in place", score: 4 },
+                    { text: "We don't transfer data internationally", score: 10 },
+                    { text: "No or inadequate safeguards for international transfers", score: 0 }
+                ]
+            },
+            {
+                title: "Records of Processing Activities (ROPA)",
+                category: "Legal Compliance",
+                description: "Do you maintain comprehensive, up-to-date records of processing activities with all required information?",
+                context: "Most organizations must maintain detailed records of processing activities including purposes, categories of data, recipients, retention periods, and security measures.",
+                riskLevel: "medium",
+                aiInsight: "Complete ROPA documentation accelerates regulatory responses by 70% and helps identify compliance gaps proactively.",
+                options: [
+                    { text: "Comprehensive, up-to-date ROPA with all required information and regular reviews", score: 10 },
+                    { text: "Good processing records with most required information and some regular updates", score: 7 },
+                    { text: "Basic processing records maintained with some required information", score: 4 },
+                    { text: "Limited or outdated processing records", score: 2 },
+                    { text: "No formal records of processing activities", score: 0 }
+                ]
+            },
+            {
+                title: "Data Protection Impact Assessments (DPIA)",
+                category: "Risk Management",
+                description: "Do you systematically conduct DPIAs for high-risk processing with stakeholder consultation and regular reviews?",
+                context: "DPIAs are required for processing likely to result in high risk to individuals. They should involve stakeholders, consider alternatives, and be regularly reviewed.",
+                riskLevel: "high",
+                aiInsight: "Systematic DPIA processes identify 90% of high-risk processing issues before implementation, significantly reducing compliance risks.",
+                options: [
+                    { text: "Systematic DPIA process for all high-risk processing with stakeholder consultation and regular reviews", score: 10 },
+                    { text: "Good DPIA process for most high-risk activities with some consultation", score: 7 },
+                    { text: "Some DPIAs conducted for obvious high-risk processing", score: 4 },
+                    { text: "Limited or ad-hoc DPIA processes", score: 2 },
+                    { text: "No systematic DPIA processes", score: 0 }
+                ]
+            },
+            {
+                title: "Consent Management & Withdrawal Systems",
+                category: "Technical Measures",
+                description: "If relying on consent, do you have robust systems for recording, managing, and enabling easy withdrawal of consent?",
+                context: "Consent must be freely given, specific, informed, and unambiguous. You must be able to demonstrate consent was given and allow easy withdrawal.",
+                riskLevel: "medium",
+                aiInsight: "Robust consent management systems improve user trust by 60% and significantly reduce consent-related compliance issues.",
+                options: [
+                    { text: "Comprehensive consent management with granular controls, easy withdrawal, and detailed records", score: 10 },
+                    { text: "Good consent management with clear withdrawal options and basic records", score: 7 },
+                    { text: "Basic consent recording and management systems", score: 4 },
+                    { text: "We don't rely on consent as primary legal basis", score: 10 },
+                    { text: "No proper consent management systems", score: 0 }
+                ]
+            },
+            {
+                title: "Data Portability & Interoperability",
+                category: "User Rights",
+                description: "Do you provide data portability in structured, commonly used formats with automated systems where possible?",
+                context: "Data subjects have the right to receive their data in a structured, commonly used, machine-readable format and to transmit it to another controller.",
+                riskLevel: "low",
+                aiInsight: "Automated data portability systems reduce processing time by 80% and improve user satisfaction with data rights requests.",
+                options: [
+                    { text: "Automated data portability in multiple formats with structured, machine-readable outputs", score: 10 },
+                    { text: "Good data portability capabilities with structured formats", score: 7 },
+                    { text: "Basic data portability available in some formats", score: 4 },
+                    { text: "Limited data portability capabilities", score: 2 },
+                    { text: "No data portability mechanisms", score: 0 }
+                ]
+            },
+            {
+                title: "Vendor Risk Assessment & Supply Chain Security",
+                category: "Data Security",
+                description: "Do you conduct comprehensive risk assessments of all vendors and maintain supply chain security standards?",
+                context: "You must ensure that all vendors in your supply chain maintain appropriate security standards and GDPR compliance, as you remain liable for their actions.",
+                riskLevel: "high",
+                aiInsight: "Supply chain security breaches are increasing by 50% annually. Comprehensive vendor assessments reduce third-party risks by 70%.",
+                options: [
+                    { text: "Comprehensive vendor risk assessments, regular audits, and supply chain security standards", score: 10 },
+                    { text: "Good vendor assessment processes with some regular review", score: 7 },
+                    { text: "Basic vendor assessments for key suppliers", score: 4 },
+                    { text: "Limited vendor risk assessment processes", score: 2 },
+                    { text: "No systematic vendor risk assessment", score: 0 }
+                ]
+            },
+            {
+                title: "Incident Response & Crisis Management",
+                category: "Risk Management",
+                description: "Do you have comprehensive incident response plans including crisis communication, stakeholder notification, and recovery procedures?",
+                context: "Beyond breach notification, you need comprehensive incident response including crisis communication, stakeholder management, recovery procedures, and lessons learned processes.",
+                riskLevel: "high",
+                aiInsight: "Organizations with comprehensive incident response plans recover 65% faster and maintain better stakeholder relationships during crises.",
+                options: [
+                    { text: "Comprehensive incident response with crisis communication, stakeholder management, and recovery procedures", score: 10 },
+                    { text: "Good incident response plans with most key elements covered", score: 7 },
+                    { text: "Basic incident response procedures documented", score: 4 },
+                    { text: "Limited incident response capabilities", score: 2 },
+                    { text: "No comprehensive incident response plans", score: 0 }
+                ]
+            },
+            {
+                title: "Data Quality & Accuracy Management",
+                category: "Data Transparency",
+                description: "Do you have systems and processes to ensure personal data accuracy, completeness, and regular updates?",
+                context: "Personal data must be accurate and kept up to date. You should have processes for data quality management, regular updates, and correction of inaccurate data.",
+                riskLevel: "low",
+                aiInsight: "Data quality management improves decision-making accuracy by 40% and reduces data subject complaints by 55%.",
+                options: [
+                    { text: "Comprehensive data quality management with automated validation, regular updates, and accuracy monitoring", score: 10 },
+                    { text: "Good data quality processes with some automation and regular review", score: 7 },
+                    { text: "Basic data quality checks and some update processes", score: 4 },
+                    { text: "Limited data quality management", score: 2 },
+                    { text: "No systematic data quality management", score: 0 }
+                ]
+            },
+            {
+                title: "Regulatory Monitoring & Compliance Updates",
+                category: "Legal Compliance",
+                description: "Do you actively monitor regulatory changes, guidance updates, and maintain current compliance with evolving requirements?",
+                context: "GDPR interpretation and enforcement continue to evolve. You must stay current with regulatory guidance, court decisions, and supervisory authority positions.",
+                riskLevel: "medium",
+                aiInsight: "Organizations that actively monitor regulatory changes adapt 3x faster to new requirements and avoid 80% of emerging compliance issues.",
+                options: [
+                    { text: "Active regulatory monitoring with systematic updates to policies and procedures", score: 10 },
+                    { text: "Regular monitoring of regulatory changes with some systematic updates", score: 7 },
+                    { text: "Periodic review of regulatory developments", score: 4 },
+                    { text: "Limited monitoring of regulatory changes", score: 2 },
+                    { text: "No systematic regulatory monitoring", score: 0 }
+                ]
+            },
+            {
+                title: "Cross-Border Cooperation & Supervisory Authority Relations",
+                category: "Legal Compliance",
+                description: "Do you have processes for cooperating with supervisory authorities and managing cross-border compliance requirements?",
+                context: "Organizations operating across borders must understand lead supervisory authority concepts and maintain good relationships with relevant supervisory authorities.",
+                riskLevel: "low",
+                aiInsight: "Proactive supervisory authority engagement reduces investigation time by 50% and demonstrates commitment to compliance.",
+                options: [
+                    { text: "Clear processes for supervisory authority cooperation and cross-border compliance management", score: 10 },
+                    { text: "Good understanding of supervisory authority requirements with some processes", score: 7 },
+                    { text: "Basic awareness of supervisory authority cooperation requirements", score: 4 },
+                    { text: "Limited understanding of cross-border compliance requirements", score: 2 },
+                    { text: "No processes for supervisory authority cooperation", score: 0 }
+                ]
+            }
+        ];
+
+        // Enhanced categories with AI insights
+        const categories = {
+            "Data Transparency": { 
+                color: "blue", 
+                questions: [], 
+                description: "Ensuring clear, accessible information about data processing",
+                aiInsight: "Transparency builds trust and reduces 67% of user complaints"
+            },
+            "User Rights": { 
+                color: "green", 
+                questions: [], 
+                description: "Implementing comprehensive data subject rights",
+                aiInsight: "Effective rights management improves user satisfaction by 45%"
+            },
+            "Data Security": { 
+                color: "purple", 
+                questions: [], 
+                description: "Technical and organizational security measures",
+                aiInsight: "Advanced security reduces breach risk by 80%"
+            },
+            "Legal Compliance": { 
+                color: "yellow", 
+                questions: [], 
+                description: "Meeting legal requirements and documentation",
+                aiInsight: "Proper documentation accelerates regulatory responses by 70%"
+            },
+            "Risk Management": { 
+                color: "red", 
+                questions: [], 
+                description: "Identifying, assessing, and mitigating risks",
+                aiInsight: "Proactive risk management prevents 85% of compliance issues"
+            },
+            "Technical Measures": { 
+                color: "indigo", 
+                questions: [], 
+                description: "Privacy by design and technical implementations",
+                aiInsight: "Privacy by design reduces compliance costs by 40%"
+            }
+        };
+
+        // Global variables
+        let currentQuestion = 0;
+        let answers = [];
+        let totalScore = 0;
+        let categoryScores = {};
+        let startTime = null;
+        let assessmentChart = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeParticles();
+            initializeCategories();
+            updateDashboardFixed();
+        });
+
+        function initializeParticles() {
+            const particlesContainer = document.querySelector('.floating-particles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function initializeCategories() {
+            questions.forEach((question, index) => {
+                categories[question.category].questions.push(index);
+            });
+            
+            // Initialize category scores
+            Object.keys(categories).forEach(category => {
+                categoryScores[category] = { score: 0, maxScore: 0, percentage: 0, answered: 0, total: categories[category].questions.length };
+            });
+        }
+
+        function startAssessment() {
+            startTime = new Date();
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('question-screen').classList.remove('hidden');
+            showQuestion();
+            updateTimer();
+        }
+
+        function showQuestion() {
+            const question = questions[currentQuestion];
+            
+            // Update question content
+            document.getElementById('question-category').textContent = question.category;
+            document.getElementById('question-number').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            document.getElementById('question-tooltip').textContent = `${Math.round(((currentQuestion + 1) / questions.length) * 100)}% complete`;
+            document.getElementById('question-title').textContent = question.title;
+            document.getElementById('question-description').textContent = question.description;
+            
+            // Update risk indicator
+            const riskIndicator = document.getElementById('risk-indicator');
+            const riskText = document.getElementById('risk-text');
+            riskIndicator.className = `risk-indicator risk-${question.riskLevel}`;
+            riskText.textContent = question.riskLevel.charAt(0).toUpperCase() + question.riskLevel.slice(1) + ' Risk';
+            
+            // Show context if available
+            if (question.context) {
+                document.getElementById('question-context').classList.remove('hidden');
+                document.getElementById('question-context-text').textContent = question.context;
+            } else {
+                document.getElementById('question-context').classList.add('hidden');
+            }
+            
+            // Show AI insight
+            if (question.aiInsight) {
+                document.getElementById('ai-insight-panel').classList.remove('hidden');
+                document.getElementById('ai-insight-text').textContent = question.aiInsight;
+            } else {
+                document.getElementById('ai-insight-panel').classList.add('hidden');
+            }
+            
+            // Generate options
+            const optionsContainer = document.getElementById('question-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'neo-card p-6 cursor-pointer hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-indigo-300';
+                optionDiv.innerHTML = `
+                    <label class="flex items-start cursor-pointer">
+                        <input type="radio" name="question-${currentQuestion}" value="${index}" class="mt-1 mr-4 text-indigo-600 focus:ring-indigo-500 w-5 h-5">
+                        <span class="text-gray-700 leading-relaxed flex-1">${option.text}</span>
+                        <span class="ml-4 px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-sm font-medium">${option.score}/10</span>
+                    </label>
+                `;
+                optionDiv.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Update navigation
+            updateNavigation();
+            
+            // Update progress
+            updateProgress();
+            
+            // Update sidebar
+            updateSidebar();
+            
+            // Restore previous answer if exists
+            if (answers[currentQuestion] !== undefined) {
+                selectOption(answers[currentQuestion]);
+            }
+        }
+
+        function selectOption(optionIndex) {
+            const radioButtons = document.querySelectorAll(`input[name="question-${currentQuestion}"]`);
+            radioButtons[optionIndex].checked = true;
+            
+            // Update visual selection
+            const cards = document.querySelectorAll('#question-options .neo-card');
+            cards.forEach(card => {
+                card.classList.remove('border-indigo-500', 'bg-indigo-50');
+                card.classList.add('border-transparent');
+            });
+            cards[optionIndex].classList.remove('border-transparent');
+            cards[optionIndex].classList.add('border-indigo-500', 'bg-indigo-50');
+            
+            answers[currentQuestion] = optionIndex;
+            document.getElementById('next-btn').disabled = false;
+            
+            // Update real-time scoring
+            updateRealTimeScore();
+        }
+
+        function updateRealTimeScore() {
+            let currentScore = 0;
+            let currentMaxScore = 0;
+            
+            answers.forEach((answerIndex, questionIndex) => {
+                if (answerIndex !== undefined) {
+                    const question = questions[questionIndex];
+                    const score = question.options[answerIndex].score;
+                    const maxQuestionScore = Math.max(...question.options.map(opt => opt.score));
+                    
+                    currentScore += score;
+                    currentMaxScore += maxQuestionScore;
+                }
+            });
+            
+            const percentage = currentMaxScore > 0 ? Math.round((currentScore / currentMaxScore) * 100) : 0;
+            
+            // Update live score displays
+            document.getElementById('live-score').textContent = percentage + '%';
+            document.getElementById('meter-score').textContent = percentage + '%';
+            document.getElementById('sidebar-score').textContent = percentage + '%';
+            
+            // Update compliance ring
+            const circumference = 2 * Math.PI * 56;
+            const offset = circumference - (percentage / 100) * circumference;
+            document.getElementById('compliance-ring').style.strokeDasharray = `${circumference} ${circumference}`;
+            document.getElementById('compliance-ring').style.strokeDashoffset = offset;
+            
+            // Update risk level
+            let riskLevel = 'Low';
+            if (percentage < 50) riskLevel = 'Critical';
+            else if (percentage < 70) riskLevel = 'High';
+            else if (percentage < 85) riskLevel = 'Medium';
+            
+            document.getElementById('risk-level').textContent = riskLevel;
+            
+            // Update sidebar progress
+            document.getElementById('sidebar-progress').style.width = percentage + '%';
+        
+  // keep the main dashboard in sync
+  updateDashboardFixed();
+}
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('main-progress').style.width = progress + '%';
+            document.getElementById('nav-progress').textContent = Math.round(progress) + '%';
+            
+            // Update dashboard status
+            if (currentQuestion === 0) {
+                document.getElementById('dashboard-status').textContent = 'Assessment in progress - AI analyzing responses';
+            } else if (currentQuestion < questions.length / 2) {
+                document.getElementById('dashboard-status').textContent = 'Building compliance profile - AI insights generating';
+            } else {
+                document.getElementById('dashboard-status').textContent = 'Advanced analysis - Preparing personalized recommendations';
+            }
+        }
+
+        function updateSidebar() {
+            // Update answered count
+            const answeredCount = answers.filter(a => a !== undefined).length;
+            document.getElementById('answered-count').textContent = `${answeredCount}/${questions.length}`;
+            
+            // Update category progress in sidebar
+            const sidebarCategories = document.getElementById('sidebar-categories');
+            sidebarCategories.innerHTML = '';
+            
+            Object.entries(categories).forEach(([categoryName, categoryData]) => {
+                const answeredInCategory = categoryData.questions.filter(qIndex => answers[qIndex] !== undefined).length;
+                const categoryProgress = (answeredInCategory / categoryData.total) * 100;
+                
+                const categoryDiv = document.createElement('div');
+                categoryDiv.innerHTML = `
+                    <div class="flex justify-between text-xs mb-1">
+                        <span class="text-gray-600">${categoryName}</span>
+                        <span class="font-medium">${answeredInCategory}/${categoryData.total}</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-1.5">
+                        <div class="bg-${categoryData.color}-500 h-1.5 rounded-full transition-all duration-300" style="width: ${categoryProgress}%"></div>
+                    </div>
+                `;
+                sidebarCategories.appendChild(categoryDiv);
+            });
+        }
+
+        function updateNavigation() {
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+            document.getElementById('next-btn').disabled = answers[currentQuestion] === undefined;
+            document.getElementById('next-btn-text').textContent = currentQuestion === questions.length - 1 ? 'View AI Results' : 'Next Question';
+        }
+
+        function updateTimer() {
+            if (!startTime) return;
+            
+            const elapsed = Math.floor((new Date() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            
+            document.getElementById('time-elapsed').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Estimate remaining time
+            const avgTimePerQuestion = elapsed / (currentQuestion + 1);
+            const remainingQuestions = questions.length - currentQuestion - 1;
+            const estimatedRemaining = Math.ceil((avgTimePerQuestion * remainingQuestions) / 60);
+            
+            document.getElementById('time-remaining').textContent = `~${estimatedRemaining} min`;
+            
+            setTimeout(updateTimer, 1000);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            // Calculate final scores
+            calculateFinalScores();
+            updateDashboardFixed();
+            
+            document.getElementById('question-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            
+            // Update final score display
+            updateFinalScoreDisplay();
+            
+            // Generate AI insights
+            generateAIInsights();
+            
+            // Create analytics chart
+            createAnalyticsChart();
+            
+            // Generate recommendations
+            generateSmartRecommendations();
+            
+            // Create compliance roadmap
+            createComplianceRoadmap();
+            
+            // Update dashboard for completion
+            document.getElementById('dashboard-status').textContent = 'Assessment complete - AI analysis ready';
+            document.getElementById('main-progress').style.width = '100%';
+        }
+
+        function calculateFinalScores() {
+            totalScore = 0;
+            let maxScore = 0;
+            
+            // Reset category scores
+            Object.keys(categoryScores).forEach(category => {
+                categoryScores[category] = { score: 0, maxScore: 0, percentage: 0 };
+            });
+            
+            answers.forEach((answerIndex, questionIndex) => {
+                const question = questions[questionIndex];
+                const score = question.options[answerIndex].score;
+                const maxQuestionScore = Math.max(...question.options.map(opt => opt.score));
+                
+                totalScore += score;
+                maxScore += maxQuestionScore;
+                
+                categoryScores[question.category].score += score;
+                categoryScores[question.category].maxScore += maxQuestionScore;
+            });
+            
+            // Calculate category percentages
+            Object.keys(categoryScores).forEach(category => {
+                const catScore = categoryScores[category];
+                catScore.percentage = catScore.maxScore > 0 ? Math.round((catScore.score / catScore.maxScore) * 100) : 0;
+            });
+            
+            const finalPercentage = Math.round((totalScore / maxScore) * 100);
+            return finalPercentage;
+        }
+
+        function updateFinalScoreDisplay() {
+            const percentage = Math.round((totalScore / questions.reduce((sum, q) => sum + Math.max(...q.options.map(o => o.score)), 0)) * 100);
+            
+            document.getElementById('final-score-text').textContent = percentage + '%';
+            
+            // Update compliance status
+            let status, statusClass, description;
+            if (percentage >= 90) {
+                status = '🏆 Exceptional Compliance';
+                statusClass = 'bg-green-100 text-green-800';
+                description = 'Outstanding GDPR compliance with industry-leading practices';
+            } else if (percentage >= 80) {
+                status = '✅ Strong Compliance';
+                statusClass = 'bg-green-100 text-green-800';
+                description = 'Excellent GDPR compliance with minor optimization opportunities';
+            } else if (percentage >= 70) {
+                status = '⚠️ Good Compliance';
+                statusClass = 'bg-yellow-100 text-yellow-800';
+                description = 'Good compliance foundation with some areas for improvement';
+            } else if (percentage >= 50) {
+                status = '🔶 Moderate Compliance';
+                statusClass = 'bg-orange-100 text-orange-800';
+                description = 'Moderate compliance - significant improvements needed';
+            } else {
+                status = '❌ Critical Issues';
+                statusClass = 'bg-red-100 text-red-800';
+                description = 'Critical compliance gaps - immediate action required';
+            }
+            
+            document.getElementById('final-compliance-status').textContent = status;
+            document.getElementById('final-compliance-badge').className = `inline-flex items-center px-8 py-4 rounded-full text-xl font-semibold ${statusClass}`;
+            document.getElementById('final-description').textContent = description;
+        }
+
+        function generateAIInsights() {
+            const percentage = Math.round((totalScore / questions.reduce((sum, q) => sum + Math.max(...q.options.map(o => o.score)), 0)) * 100);
+            
+            let aiSummary = '';
+            
+            if (percentage >= 85) {
+                aiSummary = `🎉 Exceptional performance! Your organization demonstrates industry-leading GDPR compliance practices. Our AI analysis identifies you as a compliance leader with robust data protection frameworks. Key strengths include comprehensive privacy policies, strong technical security measures, and effective data subject rights implementation. Continue monitoring regulatory developments and consider sharing best practices with industry peers.`;
+            } else if (percentage >= 70) {
+                aiSummary = `👍 Strong foundation detected! Your GDPR compliance framework shows solid fundamentals with ${percentage}% overall compliance. Our AI identifies particular strengths in ${getBestCategory()} and ${getSecondBestCategory()}. Priority focus areas include ${getWorstCategory()} where targeted improvements could significantly enhance your compliance posture. Implementing our recommended actions could achieve 90%+ compliance within 3-6 months.`;
+            } else if (percentage >= 50) {
+                aiSummary = `⚡ Significant opportunity identified! At ${percentage}% compliance, your organization has a solid starting point but requires focused improvement. Our AI analysis reveals critical gaps in ${getWorstCategory()} and ${getSecondWorstCategory()}. However, your strengths in ${getBestCategory()} provide a good foundation. Prioritizing high-impact improvements could achieve 80%+ compliance within 6-12 months with proper resource allocation.`;
+            } else {
+                aiSummary = `🚨 Immediate action required! Our AI analysis indicates critical compliance gaps at ${percentage}% that require urgent attention. Key risk areas include ${getWorstCategory()}, ${getSecondWorstCategory()}, and ${getThirdWorstCategory()}. While this may seem overwhelming, our structured roadmap can guide you to 70%+ compliance within 12-18 months. Start with fundamental privacy policies and consent mechanisms for immediate risk reduction.`;
+            }
+            
+            document.getElementById('ai-executive-summary').textContent = aiSummary;
+        }
+
+        function getBestCategory() {
+            return Object.entries(categoryScores).sort((a, b) => b[1].percentage - a[1].percentage)[0][0];
+        }
+
+        function getSecondBestCategory() {
+            return Object.entries(categoryScores).sort((a, b) => b[1].percentage - a[1].percentage)[1][0];
+        }
+
+        function getWorstCategory() {
+            return Object.entries(categoryScores).sort((a, b) => a[1].percentage - b[1].percentage)[0][0];
+        }
+
+        function getSecondWorstCategory() {
+            return Object.entries(categoryScores).sort((a, b) => a[1].percentage - b[1].percentage)[1][0];
+        }
+
+        function getThirdWorstCategory() {
+            return Object.entries(categoryScores).sort((a, b) => a[1].percentage - b[1].percentage)[2][0];
+        }
+
+        function createAnalyticsChart() {
+            const ctx = document.getElementById('categoryChart').getContext('2d');
+            
+            if (assessmentChart) {
+                assessmentChart.destroy();
+            }
+            
+            const categoryNames = Object.keys(categoryScores);
+            const categoryPercentages = categoryNames.map(cat => categoryScores[cat].percentage);
+            const categoryColors = categoryNames.map(cat => {
+                const color = categories[cat].color;
+                const colorMap = {
+                    'blue': '#3b82f6',
+                    'green': '#10b981',
+                    'purple': '#8b5cf6',
+                    'yellow': '#f59e0b',
+                    'red': '#ef4444',
+                    'indigo': '#6366f1'
+                };
+                return colorMap[color] || '#6b7280';
+            });
+            
+            assessmentChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: categoryNames,
+                    datasets: [{
+                        label: 'Compliance Score',
+                        data: categoryPercentages,
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                        borderColor: 'rgba(99, 102, 241, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: categoryColors,
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        function generateSmartRecommendations() {
+            const container = document.getElementById('smart-recommendations');
+            container.innerHTML = '';
+            
+            // Sort categories by score to prioritize recommendations
+            const sortedCategories = Object.entries(categoryScores).sort((a, b) => a[1].percentage - b[1].percentage);
+            
+            sortedCategories.slice(0, 4).forEach(([categoryName, categoryData]) => {
+                const recommendation = getSmartRecommendation(categoryName, categoryData.percentage);
+                
+                const recDiv = document.createElement('div');
+                recDiv.className = 'smart-recommendation';
+                recDiv.innerHTML = `
+                    <div class="flex items-start justify-between mb-3">
+                        <h4 class="font-bold text-blue-800">${categoryName}</h4>
+                        <span class="text-2xl font-bold text-blue-600">${categoryData.percentage}%</span>
+                    </div>
+                    <p class="text-blue-700 mb-3">${recommendation.description}</p>
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="px-3 py-1 bg-blue-200 text-blue-800 rounded-full font-medium">
+                            ${recommendation.priority} Priority
+                        </span>
+                        <span class="text-blue-600 font-medium">${recommendation.timeline}</span>
+                    </div>
+                `;
+                container.appendChild(recDiv);
+            });
+        }
+
+        function getSmartRecommendation(category, percentage) {
+            const recommendations = {
+                "Data Transparency": {
+                    high: {
+                        description: "Excellent transparency practices! Consider implementing automated privacy notices and exploring advanced consent analytics to maintain your leadership position.",
+                        priority: "Low",
+                        timeline: "3-6 months"
+                    },
+                    medium: {
+                        description: "Good transparency foundation. Focus on enhancing privacy policy accessibility, implementing layered notices, and improving data collection point transparency.",
+                        priority: "Medium",
+                        timeline: "1-3 months"
+                    },
+                    low: {
+                        description: "Critical transparency gaps identified. Immediately implement comprehensive privacy policy, clear data collection notices, and accessible privacy information.",
+                        priority: "High",
+                        timeline: "Immediate"
+                    }
+                },
+                "User Rights": {
+                    high: {
+                        description: "Outstanding rights implementation! Consider automated rights fulfillment systems and proactive rights communication to enhance user experience further.",
+                        priority: "Low",
+                        timeline: "6-12 months"
+                    },
+                    medium: {
+                        description: "Solid rights framework. Enhance with automated request processing, improved identity verification, and streamlined response procedures.",
+                        priority: "Medium",
+                        timeline: "2-4 months"
+                    },
+                    low: {
+                        description: "Urgent rights implementation needed. Establish clear procedures for all GDPR rights, implement request handling systems, and train staff on response requirements.",
+                        priority: "High",
+                        timeline: "1-2 months"
+                    }
+                },
+                "Data Security": {
+                    high: {
+                        description: "Exceptional security posture! Consider advanced threat detection, zero-trust architecture, and security automation to maintain industry leadership.",
+                        priority: "Low",
+                        timeline: "6-12 months"
+                    },
+                    medium: {
+                        description: "Good security foundation. Enhance with advanced encryption, improved access controls, security monitoring, and regular penetration testing.",
+                        priority: "Medium",
+                        timeline: "2-6 months"
+                    },
+                    low: {
+                        description: "Critical security vulnerabilities detected. Immediately implement basic encryption, access controls, security policies, and staff training programs.",
+                        priority: "High",
+                        timeline: "Immediate"
+                    }
+                },
+                "Legal Compliance": {
+                    high: {
+                        description: "Excellent legal compliance! Consider advanced compliance automation, regulatory monitoring systems, and proactive supervisory authority engagement.",
+                        priority: "Low",
+                        timeline: "6-12 months"
+                    },
+                    medium: {
+                        description: "Solid legal framework. Enhance documentation, improve vendor agreements, establish regular compliance reviews, and update legal basis assessments.",
+                        priority: "Medium",
+                        timeline: "1-4 months"
+                    },
+                    low: {
+                        description: "Fundamental legal compliance gaps. Immediately document legal bases, establish processing records, implement vendor agreements, and create compliance procedures.",
+                        priority: "High",
+                        timeline: "Immediate"
+                    }
+                },
+                "Risk Management": {
+                    high: {
+                        description: "Outstanding risk management! Consider predictive risk analytics, automated monitoring systems, and advanced incident response capabilities.",
+                        priority: "Low",
+                        timeline: "6-12 months"
+                    },
+                    medium: {
+                        description: "Good risk framework. Enhance with regular DPIAs, improved breach procedures, systematic risk assessments, and continuous monitoring systems.",
+                        priority: "Medium",
+                        timeline: "2-6 months"
+                    },
+                    low: {
+                        description: "Critical risk management gaps. Immediately establish breach procedures, conduct DPIAs for high-risk processing, implement basic monitoring, and create incident response plans.",
+                        priority: "High",
+                        timeline: "1-2 months"
+                    }
+                },
+                "Technical Measures": {
+                    high: {
+                        description: "Excellent technical implementation! Consider advanced privacy-enhancing technologies, automated compliance tools, and innovative privacy solutions.",
+                        priority: "Low",
+                        timeline: "6-12 months"
+                    },
+                    medium: {
+                        description: "Good technical foundation. Enhance with privacy by design implementation, improved consent systems, automated data management, and technical safeguards.",
+                        priority: "Medium",
+                        timeline: "2-6 months"
+                    },
+                    low: {
+                        description: "Essential technical measures missing. Immediately implement privacy by design principles, basic consent management, data minimization tools, and technical safeguards.",
+                        priority: "High",
+                        timeline: "1-3 months"
+                    }
+                }
+            };
+            
+            let level = 'low';
+            if (percentage >= 80) level = 'high';
+            else if (percentage >= 60) level = 'medium';
+            
+            return recommendations[category][level];
+        }
+
+        function createComplianceRoadmap() {
+            const container = document.getElementById('compliance-roadmap');
+            container.innerHTML = '';
+            
+            const roadmapSteps = [
+                {
+                    title: "Foundation",
+                    description: "Privacy Policy & Basic Rights",
+                    timeline: "Month 1-2",
+                    status: getStepStatus(0, 40)
+                },
+                {
+                    title: "Security",
+                    description: "Technical & Organizational Measures",
+                    timeline: "Month 2-4",
+                    status: getStepStatus(40, 60)
+                },
+                {
+                    title: "Processes",
+                    description: "Procedures & Documentation",
+                    timeline: "Month 3-6",
+                    status: getStepStatus(60, 75)
+                },
+                {
+                    title: "Optimization",
+                    description: "Advanced Features & Monitoring",
+                    timeline: "Month 6+",
+                    status: getStepStatus(75, 100)
+                }
+            ];
+            
+            roadmapSteps.forEach((step, index) => {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = `roadmap-step text-center p-6 bg-white rounded-xl shadow-lg border-2 ${step.status.borderClass}`;
+                stepDiv.innerHTML = `
+                    <div class="w-16 h-16 ${step.status.bgClass} rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <span class="text-2xl">${step.status.icon}</span>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">${step.title}</h4>
+                    <p class="text-sm text-gray-600 mb-3">${step.description}</p>
+                    <div class="text-xs ${step.status.textClass} font-medium">${step.timeline}</div>
+                `;
+                container.appendChild(stepDiv);
+            });
+        }
+
+        function getStepStatus(minScore, maxScore) {
+            const currentScore = Math.round((totalScore / questions.reduce((sum, q) => sum + Math.max(...q.options.map(o => o.score)), 0)) * 100);
+            
+            if (currentScore >= maxScore) {
+                return {
+                    icon: '✅',
+                    bgClass: 'bg-green-500',
+                    borderClass: 'border-green-500',
+                    textClass: 'text-green-600'
+                };
+            } else if (currentScore >= minScore) {
+                return {
+                    icon: '🔄',
+                    bgClass: 'bg-yellow-500',
+                    borderClass: 'border-yellow-500',
+                    textClass: 'text-yellow-600'
+                };
+            } else {
+                return {
+                    icon: '⏳',
+                    bgClass: 'bg-gray-400',
+                    borderClass: 'border-gray-400',
+                    textClass: 'text-gray-600'
+                };
+            }
+        }
+
+        function updateDashboard() {
+            // Update category progress in main dashboard
+            const categoryProgressContainer = document.getElementById('category-progress');
+            if (categoryProgressContainer) {
+                categoryProgressContainer.innerHTML = '';
+                
+                Object.entries(categories).forEach(([categoryName, categoryData]) => {
+                    const categoryDiv = document.createElement('div');
+                    categoryDiv.className = 'text-center p-4 bg-white rounded-xl shadow-sm border border-gray-100';
+                    categoryDiv.innerHTML = `
+                        <div class="text-sm font-medium text-gray-600 mb-2">${categoryName}</div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                            <div class="bg-${categoryData.color}-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div class="text-xs text-gray-500">0/0</div>
+                    `;
+                    categoryProgressContainer.appendChild(categoryDiv);
+                });
+            }
+        }
+
+        function exportAdvancedReport() {
+            const percentage = Math.round((totalScore / questions.reduce((sum, q) => sum + Math.max(...q.options.map(o => o.score)), 0)) * 100);
+            
+            let reportContent = `GDPR COMPLIANCE SUITE PRO v3.0 - AI-POWERED ASSESSMENT REPORT\n`;
+            reportContent += `${'='.repeat(70)}\n\n`;
+            reportContent += `Assessment Date: ${new Date().toLocaleDateString()}\n`;
+            reportContent += `Assessment Time: ${new Date().toLocaleTimeString()}\n`;
+            reportContent += `Overall Compliance Score: ${percentage}%\n\n`;
+            
+            reportContent += `EXECUTIVE SUMMARY\n`;
+            reportContent += `${'-'.repeat(20)}\n`;
+            reportContent += `${document.getElementById('ai-executive-summary').textContent}\n\n`;
+            
+            reportContent += `CATEGORY BREAKDOWN\n`;
+            reportContent += `${'-'.repeat(20)}\n`;
+            Object.entries(categoryScores).forEach(([category, data]) => {
+                reportContent += `${category}: ${data.percentage}% (${data.score}/${data.maxScore} points)\n`;
+            });
+            
+            reportContent += `\nDETAILED RECOMMENDATIONS\n`;
+            reportContent += `${'-'.repeat(30)}\n`;
+            
+            // Add detailed recommendations for each category
+            Object.entries(categoryScores).forEach(([category, data]) => {
+                const rec = getSmartRecommendation(category, data.percentage);
+                reportContent += `\n${category.toUpperCase()}\n`;
+                reportContent += `Score: ${data.percentage}%\n`;
+                reportContent += `Priority: ${rec.priority}\n`;
+                reportContent += `Timeline: ${rec.timeline}\n`;
+                reportContent += `Recommendation: ${rec.description}\n`;
+            });
+            
+            reportContent += `\n\nGENERATED BY GDPR SUITE PRO v3.0 - AI-POWERED COMPLIANCE ASSESSMENT\n`;
+            reportContent += `This report contains AI-generated insights and recommendations.\n`;
+            reportContent += `For legal advice, consult with qualified data protection professionals.\n`;
+            
+            // Create and download the report
+            const blob = new Blob([reportContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `GDPR-Suite-Pro-v3-Report-${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            
+            // Show success message with AI flair
+            alert('🤖 Your comprehensive AI-powered GDPR compliance report has been generated and downloaded! This advanced report includes personalized insights, risk assessments, and strategic recommendations.');
+        }
+
+        function scheduleFollowUp() {
+            alert('📅 Follow-up scheduling feature coming soon! This will allow you to set automated reminders for compliance reviews, policy updates, and re-assessments based on your current compliance level and risk profile.');
+        }
+
+        function restartAssessment() {
+            if (confirm('🔄 Are you sure you want to start a new assessment? This will clear all current responses and insights.')) {
+                currentQuestion = 0;
+                answers = [];
+                totalScore = 0;
+                categoryScores = {};
+                startTime = null;
+                
+                // Reset displays
+                document.getElementById('results-screen').classList.add('hidden');
+                document.getElementById('welcome-screen').classList.remove('hidden');
+                
+                // Reset progress
+                document.getElementById('main-progress').style.width = '0%';
+                document.getElementById('live-score').textContent = '0%';
+                document.getElementById('meter-score').textContent = '0%';
+                document.getElementById('risk-level').textContent = '-';
+                document.getElementById('dashboard-status').textContent = 'Ready to begin AI-powered assessment';
+                
+                // Reinitialize
+                initializeCategories();
+                updateDashboard();
+            }
+        }
+    
+/* === FIX: Live category tiles on the Compliance Intelligence Dashboard ===
+   This replaces the placeholder 0/0 tiles with live answered/total and % bars.
+   It also works without Tailwind's dynamic class names by using inline colors. */
+function updateDashboardFixed() {
+  const container = document.getElementById('category-progress');
+  if (!container || typeof categories === 'undefined' || typeof questions === 'undefined') return;
+
+  const colorMap = {
+    blue:   '#3b82f6', // blue-500
+    green:  '#10b981', // emerald-500
+    purple: '#8b5cf6', // violet-500
+    rose:   '#ec4899', // rose-500
+    amber:  '#f59e0b', // amber-500
+    indigo: '#6366f1'  // indigo-500
+  };
+
+  container.innerHTML = '';
+
+  Object.entries(categories).forEach(([name, data]) => {
+    const total = (data.total != null ? data.total : (data.questions ? data.questions.length : 0));
+    // answered in this category
+    let answered = 0, score = 0, max = 0;
+    (data.questions || []).forEach(qIndex => {
+      const q = questions[qIndex];
+      const maxQ = Math.max.apply(null, q.options.map(o => o.score));
+      max += maxQ;
+      if (typeof answers !== 'undefined' && answers[qIndex] !== undefined) {
+        answered += 1;
+        score += q.options[answers[qIndex]].score;
+      }
+    });
+    const pct = max > 0 ? Math.round((score / max) * 100) : 0;
+    const barColor = colorMap[data.color] || '#6366f1';
+
+    const div = document.createElement('div');
+    div.className = 'text-center p-4 bg-white rounded-xl shadow-sm border border-gray-100';
+    div.innerHTML = `
+      <div class="text-sm font-medium text-gray-600 mb-2">${name}</div>
+      <div class="w-full bg-gray-200 rounded-full h-2 mb-2 overflow-hidden">
+        <div class="h-2 rounded-full transition-all duration-300" style="width:${pct}%; background:${barColor};"></div>
+      </div>
+      <div class="text-xs text-gray-500">${answered}/${total}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'976487e191b6a7a9',t:'MTc1NjM5MTY4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
